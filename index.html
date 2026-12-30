@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portali OSM Partner Bologna</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="app-192.png"><link rel="apple-touch-icon" href="app-180.png">
+<meta name="theme-color" content="#1d1a24"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Portali OSM">
+<style>
+  @font-face { font-family: 'Figtree'; font-weight: 400 800; font-display: swap; src: url(figtree.woff2) format('woff2'); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Figtree', 'Segoe UI', system-ui, sans-serif; background: #f6f5f7; color: #1d1a24; min-height: 100vh; }
+  main { max-width: 1120px; margin: 0 auto; padding: 44px 24px 64px; }
+  .testa { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 30px; }
+  h1 { font-size: 2.4rem; line-height: 1.08; letter-spacing: -0.025em; text-wrap: balance; }
+  h2 { font-size: 1.2rem; margin: 40px 0 12px; }
+  button { font: inherit; font-weight: 600; min-height: 44px; padding: 0 20px; border-radius: 10px; border: 0; background: #b3458c; color: #fff; cursor: pointer; }
+  button:hover { background: #9a3478; }
+  :focus-visible { outline: 3px solid #b3458c; outline-offset: 3px; }
+  .scuole { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 14px; }
+  .scuola { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; min-height: 250px; padding: 24px; border-radius: 16px; color: #fff; text-decoration: none; }
+  .scuola svg { position: absolute; top: 0; right: 0; width: 210px; height: 190px; transition: transform .25s cubic-bezier(.2,.8,.2,1); }
+  .scuola:hover svg { transform: translate(-6px, 6px) scale(1.05); }
+  .scuola strong { position: relative; font-size: 1.6rem; letter-spacing: -0.02em; line-height: 1.1; }
+  .scuola span { position: relative; margin-top: 6px; font-size: .98rem; color: rgba(255,255,255,.84); }
+  .elenco { list-style: none; background: #fff; border: 1px solid #e2dfe6; border-radius: 16px; overflow: hidden; }
+  .elenco li + li { border-top: 1px solid #ebe8ee; }
+  .elenco a { display: flex; align-items: center; gap: 18px; min-height: 66px; padding: 12px 22px; color: inherit; text-decoration: none; }
+  .elenco a:hover { background: #faf6f9; }
+  .elenco strong { flex: 0 0 270px; font-size: 1.05rem; } .elenco span { flex: 1; color: #615a69; }
+  .elenco svg { width: 16px; height: 16px; flex-shrink: 0; color: #b3458c; }
+  .nota { margin-top: 22px; color: #615a69; font-size: .95rem; max-width: 68ch; }
+  @media (max-width: 820px) { .scuole { grid-template-columns: 1fr; } .scuola { min-height: 150px; } .scuola svg { width: 140px; height: 127px; } h1 { font-size: 1.9rem; } main { padding: 28px 16px 48px; } .elenco a { flex-wrap: wrap; gap: 2px 12px; padding: 14px 18px; position: relative; } .elenco strong, .elenco span { flex: 0 0 calc(100% - 34px); } .elenco svg { position: absolute; right: 18px; top: calc(50% - 8px); } }
+  @media (prefers-reduced-motion: reduce) { .scuola svg { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="testa"><h1>Portali OSM Partner Bologna</h1><button id="installa" type="button" hidden>Installa come app</button></div>
+  <div class="scuole">
+    <a class="scuola" style="background:#331129" href="../Portale-MBS-Emilia/"><svg viewBox="0 0 210 190" aria-hidden="true" fill="#b3468d"><path opacity=".35" d="M10 190L70 90h34L44 190z"/><path opacity=".65" d="M66 190L156 40h34L100 190z"/><path d="M122 190L236 0h34L156 190z"/></svg><strong>MBS Emilia</strong><span>Mind Business School per imprenditori</span></a>
+    <a class="scuola" style="background:#08235b" href="../Portale-MBS-Manager/"><svg viewBox="0 0 210 190" aria-hidden="true" fill="#b3458c"><path opacity=".35" d="M10 190L70 90h34L44 190z"/><path opacity=".65" d="M66 190L156 40h34L100 190z"/><path d="M122 190L236 0h34L156 190z"/></svg><strong>MBS Manager</strong><span>Mind Business School per manager</span></a>
+    <a class="scuola" style="background:#062133" href="../Portale-Academy-Beauty-Bologna/"><svg viewBox="0 0 210 190" aria-hidden="true" fill="none" stroke="#cf5896" stroke-width="16"><circle cx="160" cy="50" r="36"/><circle cx="160" cy="50" r="72" opacity=".55"/><circle cx="160" cy="50" r="108" opacity=".28"/></svg><strong>Academy Beauty</strong><span>Scuola per il settore beauty</span></a>
+  </div>
+  <h2>Altri portali</h2>
+  <ul class="elenco" id="altri"></ul>
+  <p class="nota" id="nota">Ogni portale si apre con il suo accesso. Serve la connessione a internet.</p>
+</main>
+<script>
+  [['portale-Itime', 'I-Time', 'Percorso per il tempo degli imprenditori'],
+   ['Portale-Cper', 'Imprenditore Investitore', 'Circolo Patrimoni Emilia Romagna, Modena'],
+   ['portale-corsi-osm-bologna', 'Corsi interaziendali', 'Corsi organizzati dalla sede'],
+   ['clienti-fermi-osmbologna', 'Database OSM Partner Bologna', 'Clienti e contatti'],
+   ['catalogo-servizi-osm', 'Catalogo servizi', 'I servizi di OSM Partner Bologna'],
+   ['time-management', 'Time Management', 'Matrice dei cicli e piano settimanale']].forEach(function (x) {
+    var li = document.createElement('li'), a = document.createElement('a'), s = document.createElement('strong'), d = document.createElement('span');
+    a.href = '../' + x[0] + '/'; s.textContent = x[1]; d.textContent = x[2]; a.append(s, d);
+    a.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>');
+    li.appendChild(a); document.getElementById('altri').appendChild(li);
+  });
+  var invito, b = document.getElementById('installa'), iOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var installata = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+  if (iOS && !installata) b.hidden = false;
+  addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); invito = e; b.hidden = false; });
+  addEventListener('appinstalled', function () { b.hidden = true; });
+  b.addEventListener('click', function () {
+    if (invito) { invito.prompt(); invito.userChoice.then(function () { invito = null; b.hidden = true; }); }
+    else alert('Per installare su iPhone o iPad:\n\n1. Apri questa pagina con Safari\n2. Tocca il pulsante Condividi\n3. Scegli "Aggiungi alla schermata Home"');
+  });
+</script>
+</body>
+</html>
